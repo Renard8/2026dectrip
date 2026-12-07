@@ -108,6 +108,36 @@ h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -0.0
 
 .foot { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 12px; color: var(--muted); }
 
+/* ---------- animated countdown: days : hours : minutes ---------- */
+.cd { display: flex; align-items: flex-start; gap: 10px; margin-top: 22px; width: max-content;
+      max-width: 100%; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 16px 22px 13px; }
+.cd[hidden] { display: none; }
+.cd-grp { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.cd-drums { display: flex; gap: 4px; }
+.cd-drum { position: relative; width: 50px; height: 64px; overflow: hidden; border-radius: 10px; background: var(--frost); }
+.cd-drum::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 10px;
+  background: linear-gradient(rgba(0,0,0,.07), rgba(0,0,0,0) 24%, rgba(0,0,0,0) 76%, rgba(0,0,0,.07)); }
+.cd-strip { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+.cd-strip b { display: block; height: 64px; line-height: 64px; text-align: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 2.5rem; font-variant-numeric: tabular-nums; }
+.cd-grp.days .cd-drum { background: var(--festive); }
+.cd-grp.days .cd-drum::after { background: linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,0) 26%, rgba(255,255,255,0) 74%, rgba(255,255,255,.18)); }
+.cd-grp.days .cd-strip b { color: #fff; }
+.cd-lb { font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cd-grp.days .cd-lb { color: var(--festive); }
+.cd-colon { font-family: var(--font-display); font-weight: 700; font-size: 2.1rem; line-height: 64px; color: var(--line); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cd-grp.days .cd-strip b { color: #0F1B1F; } }
+:root[data-theme="dark"] .cd-grp.days .cd-strip b { color: #0F1B1F; }
+@media (max-width: 560px) {
+  .cd { padding: 12px 14px 10px; gap: 6px; border-radius: 13px; }
+  .cd-drums { gap: 3px; }
+  .cd-drum { width: 38px; height: 52px; border-radius: 8px; }
+  .cd-drum::after { border-radius: 8px; }
+  .cd-strip b { height: 52px; line-height: 52px; font-size: 1.9rem; }
+  .cd-colon { line-height: 52px; font-size: 1.6rem; }
+  .cd-lb { font-size: 8.5px; letter-spacing: .1em; }
+}
 @media (max-width: 560px) {
   .tiles { gap: 3px; }
   .tile { padding: 6px 0; border-radius: 8px; }
@@ -126,8 +156,15 @@ h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -0.0
         <h1>Hong Kong, Japan &amp; China 🎊</h1>
         <p class="sub">Sunday, Dec 13, 2026 to Thursday, Jan 14, 2027 · Amos &amp; Jessica's wedding, 26 Dec</p>
       </div>
-      <div class="count" id="count" aria-live="polite"></div>
     </div>
+    <div class="cd" id="countdown">
+      <div class="cd-grp days"><div class="cd-drums" id="cdDays"></div><div class="cd-lb">days</div></div>
+      <div class="cd-colon">:</div>
+      <div class="cd-grp"><div class="cd-drums" id="cdHours"></div><div class="cd-lb">hours</div></div>
+      <div class="cd-colon">:</div>
+      <div class="cd-grp"><div class="cd-drums" id="cdMins"></div><div class="cd-lb">minutes</div></div>
+    </div>
+    <div class="count" id="cdMsg" aria-live="polite" hidden></div>
     <div class="tiles" id="tiles" role="tablist" aria-label="Pick a day"></div>
     <div class="legend">
       <span><span class="dot" style="background:var(--rh)"></span>Tokyo</span>
@@ -413,11 +450,81 @@ document.addEventListener("click", e => {
 $("prev").onclick = () => { if (cur > 0) { cur--; renderTiles(); renderPanel(); } };
 $("next").onclick = () => { if (cur < DAYS.length - 1) { cur++; renderTiles(); renderPanel(); } };
 
-/* ---------- countdown ---------- */
+/* ---------- animated countdown: days : hours : minutes ---------- */
 (function () {
-  const now = new Date(), start = new Date(2026, 11, 13), end = new Date(2027, 0, 14, 23, 59);
-  const days = Math.ceil((start - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-  $("count").textContent = days > 1 ? `⏳ ${days} days until we leave` : days === 1 ? "⏳ We leave tomorrow!" : now <= end ? "🎉 On the trip!" : "💛 What a trip";
+  const START = new Date(2026, 11, 13, 0, 0, 0);   /* Sun 13 Dec 2026, local — we leave */
+  const END = new Date(2027, 0, 14, 23, 59);       /* back home */
+  let rowH = 64;
+  const groups = { days: [], hours: [], mins: [] };
+  const pad = n => String(n).padStart(2, "0");
+
+  /* one digit column = a drum of 0-9 plus a repeated 0, so 9 -> 0 rolls forward */
+  function makeDrum(host, count) {
+    host.innerHTML = "";
+    const cols = [];
+    for (let i = 0; i < count; i++) {
+      const d = document.createElement("div");
+      d.className = "cd-drum";
+      const s = document.createElement("div");
+      s.className = "cd-strip";
+      let html = "";
+      for (let k = 0; k <= 10; k++) html += "<b>" + (k % 10) + "</b>";
+      s.innerHTML = html;
+      d.appendChild(s);
+      host.appendChild(d);
+      cols.push({ strip: s, seen: undefined });
+    }
+    return cols;
+  }
+  function place(col, value, animate) {
+    col.strip.style.transition = animate ? "transform .62s cubic-bezier(.22,.72,.24,1)" : "none";
+    col.strip.style.transform = "translateY(" + (-value * rowH) + "px)";
+  }
+  function roll(cols, digits) {
+    digits.forEach(function (v, i) {
+      const col = cols[i];
+      if (!col) return;
+      if (col.seen === undefined) { place(col, v, false); col.seen = v; return; }
+      if (col.seen !== v) {
+        const wrap = col.seen === 9 && v === 0;
+        place(col, wrap ? 9 : col.seen, false);
+        void col.strip.offsetHeight;              /* reflow so the change animates */
+        place(col, wrap ? 10 : v, true);
+        col.seen = v;
+      }
+    });
+  }
+  function build() {
+    const dleft = Math.max(0, Math.floor((START - Date.now()) / 864e5));
+    groups.days = makeDrum($("cdDays"), dleft > 99 ? 3 : dleft > 9 ? 2 : 1);
+    groups.hours = makeDrum($("cdHours"), 2);
+    groups.mins = makeDrum($("cdMins"), 2);
+    const drum = document.querySelector(".cd-drum");
+    rowH = drum ? drum.offsetHeight : rowH;
+    Object.keys(groups).forEach(k => groups[k].forEach(c => c.seen = undefined));
+  }
+  function tick() {
+    const now = Date.now();
+    if (now < START) {
+      $("countdown").hidden = false;
+      $("cdMsg").hidden = true;
+      const total = Math.floor((START - now) / 60000);
+      const d = Math.floor(total / 1440), h = Math.floor((total % 1440) / 60), m = total % 60;
+      const dd = String(d), hh = pad(h), mm = pad(m);
+      if (groups.days.length !== dd.length) build();
+      roll(groups.days, dd.split("").map(Number));
+      roll(groups.hours, hh.split("").map(Number));
+      roll(groups.mins, mm.split("").map(Number));
+    } else {
+      $("countdown").hidden = true;
+      $("cdMsg").hidden = false;
+      $("cdMsg").textContent = now <= END ? "🎉 On the trip!" : "💛 What a trip";
+    }
+  }
+  build();
+  tick();
+  setInterval(tick, 10000);
+  addEventListener("resize", function () { build(); tick(); });
 })();
 
 renderAll();
