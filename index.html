@@ -124,7 +124,7 @@ h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -0.0
     <div class="top">
       <div>
         <h1>Hong Kong, Japan &amp; China 🎊</h1>
-        <p class="sub">Monday, Dec 14, 2026 to Thursday, Jan 14, 2027 · Amos &amp; Jessica's wedding, 26 Dec</p>
+        <p class="sub">Sunday, Dec 13, 2026 to Thursday, Jan 14, 2027 · Amos &amp; Jessica's wedding, 26 Dec</p>
       </div>
       <div class="count" id="count" aria-live="polite"></div>
     </div>
@@ -150,12 +150,20 @@ h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -0.0
 const TOKYO = "var(--rh)", GZ = "var(--gold)", HK = "var(--barrie)", TR = "var(--lock)", WED = "var(--festive)";
 /* s: "lock" = confirmed booking, "idea" = suggestion, "chk" = confirm before relying on it */
 const DAYS = [
-  { id: "d14", city: "toronto", iso: "2026-12-14", dow: "Mon", n: "14", mo: "Dec", e: "🛫", c: TR, title: "Fly out", where: "Toronto → in the air",
-    note: "The flight departs just after midnight — that is the night of Sunday 13 Dec.",
+  { id: "d13", city: "toronto", iso: "2026-12-13", dow: "Sun", n: "13", mo: "Dec", e: "🏠", c: TR, title: "Hand the house (VY2) to Poogie", where: "Toronto — home",
+    note: "Poogie house-sits VY2 for the whole trip, from today.",
     ev: [
-      { e: "⏰", tm: "~21:30 Sun 13", t: "Be at Toronto Pearson, Terminal 3", n: "Three hours before a long-haul departure.", s: "chk" },
-      { e: "🛫", tm: "00:35", t: "CX 829 Toronto (T3) → Hong Kong (T1)", n: "Nonstop, 15 h 35 m. Economy, seats 47D / 47E.", s: "lock" },
+      { e: "🏠", tm: "Time TBD", t: "Poogie arrives at VY2", n: "Settle her in.", s: "chk" },
+      { e: "🔑", t: "Hand over the house", n: "Keys, alarm, mail, plants, bins, Wi-Fi and an emergency contact.", s: "chk" },
+      { e: "🚗", tm: "Evening", t: "Poogie drives us to Toronto Pearson (YYZ T3)", s: "chk" },
+      { e: "⏰", tm: "~21:30", t: "Be at Toronto Pearson, Terminal 3", n: "Three hours before the 00:35 departure.", s: "chk" },
       { e: "🧳", t: "Bags: 1 carry-on (7 kg) + 2 checked (23 kg each)", s: "lock" } ] },
+
+  { id: "d14", city: "toronto", iso: "2026-12-14", dow: "Mon", n: "14", mo: "Dec", e: "🛫", c: TR, title: "Fly out", where: "Toronto → in the air",
+    note: "Departs just after midnight — you are already at the airport from Sun 13 Dec.",
+    ev: [
+      { e: "🛫", tm: "00:35", t: "CX 829 Toronto (T3) → Hong Kong (T1)", n: "Nonstop, 15 h 35 m. Economy, seats 47D / 47E.", s: "lock" },
+      { e: "💤", t: "Overnight in the air", n: "Meals: dinner and breakfast.", s: "lock" } ] },
 
   { id: "d15", city: "tokyo", iso: "2026-12-15", stay: {n:"Keio Plaza Hotel, Shinjuku", a:"2-2-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo"}, dow: "Tue", n: "15", mo: "Dec", e: "✈️", c: TR, title: "Arrive Hong Kong, fly on to Tokyo", where: "Hong Kong → Tokyo",
     ev: [
@@ -407,9 +415,9 @@ $("next").onclick = () => { if (cur < DAYS.length - 1) { cur++; renderTiles(); r
 
 /* ---------- countdown ---------- */
 (function () {
-  const now = new Date(), start = new Date(2026, 11, 14), end = new Date(2027, 0, 14, 23, 59);
+  const now = new Date(), start = new Date(2026, 11, 13), end = new Date(2027, 0, 14, 23, 59);
   const days = Math.ceil((start - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-  $("count").textContent = days > 1 ? `⏳ ${days} days until we fly` : days === 1 ? "⏳ We fly tomorrow!" : now <= end ? "🎉 On the trip!" : "💛 What a trip";
+  $("count").textContent = days > 1 ? `⏳ ${days} days until we leave` : days === 1 ? "⏳ We leave tomorrow!" : now <= end ? "🎉 On the trip!" : "💛 What a trip";
 })();
 
 renderAll();
