@@ -93,6 +93,13 @@ h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -0.0
 .wr { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 13px; }
 .wr .pn { text-align: center; padding: 1px 0; }
 .wr span:last-child { overflow-wrap: anywhere; }
+.stay { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 600; }
+.stay:hover { border-color: var(--festive); }
+.stay .mapl { color: var(--festive); font-weight: 600; margin-left: 2px; }
+.wx { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.wxchip { background: var(--frost); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+.wxl { color: var(--muted); font-weight: 500; }
+.wxsrc { font-size: 11px; color: var(--muted); }
 
 .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
 .nav button { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
@@ -143,14 +150,14 @@ h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -0.0
 const TOKYO = "var(--rh)", GZ = "var(--gold)", HK = "var(--barrie)", TR = "var(--lock)", WED = "var(--festive)";
 /* s: "lock" = confirmed booking, "idea" = suggestion, "chk" = confirm before relying on it */
 const DAYS = [
-  { id: "d14", dow: "Mon", n: "14", mo: "Dec", e: "🛫", c: TR, title: "Fly out", where: "Toronto → in the air",
+  { id: "d14", city: "toronto", iso: "2026-12-14", dow: "Mon", n: "14", mo: "Dec", e: "🛫", c: TR, title: "Fly out", where: "Toronto → in the air",
     note: "The flight departs just after midnight — that is the night of Sunday 13 Dec.",
     ev: [
       { e: "⏰", tm: "~21:30 Sun 13", t: "Be at Toronto Pearson, Terminal 3", n: "Three hours before a long-haul departure.", s: "chk" },
       { e: "🛫", tm: "00:35", t: "CX 829 Toronto (T3) → Hong Kong (T1)", n: "Nonstop, 15 h 35 m. Economy, seats 47D / 47E.", s: "lock" },
       { e: "🧳", t: "Bags: 1 carry-on (7 kg) + 2 checked (23 kg each)", s: "lock" } ] },
 
-  { id: "d15", dow: "Tue", n: "15", mo: "Dec", e: "✈️", c: TR, title: "Arrive Hong Kong, fly on to Tokyo", where: "Hong Kong → Tokyo",
+  { id: "d15", city: "tokyo", iso: "2026-12-15", stay: {n:"Keio Plaza Hotel, Shinjuku", a:"2-2-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo"}, dow: "Tue", n: "15", mo: "Dec", e: "✈️", c: TR, title: "Arrive Hong Kong, fly on to Tokyo", where: "Hong Kong → Tokyo",
     ev: [
       { e: "✈️", tm: "05:10", t: "Land Hong Kong (T1), CX 829", s: "lock" },
       { e: "🧳", t: "Drop the checkers bag (LUG-C) with Alric", n: "Hand over the SIM cards and settle the HSBC Red Mastercard with Zee.", s: "lock" },
@@ -160,7 +167,7 @@ const DAYS = [
       { e: "🚆", t: "Narita → Shinjuku (N'EX or airport bus)", n: "Allow about 1 to 1.5 hours.", s: "chk" },
       { e: "🏨", t: "Check in at Keio Plaza Hotel, Shinjuku", n: "", s: "lock" } ] },
 
-  { id: "d16", dow: "Wed", n: "16", mo: "Dec", e: "🏮", c: TOKYO, title: "Tokyo Day 1: Shinjuku", where: "Tokyo",
+  { id: "d16", city: "tokyo", iso: "2026-12-16", stay: {n:"Keio Plaza Hotel, Shinjuku", a:"2-2-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo"}, dow: "Wed", n: "16", mo: "Dec", e: "🏮", c: TOKYO, title: "Tokyo Day 1: Shinjuku", where: "Tokyo",
     note: "Loose plan — pick and choose.",
     ev: [
       { e: "🏞️", t: "Shinjuku Gyoen Park", n: "Small entry fee; check the opening days.", s: "idea" },
@@ -171,7 +178,7 @@ const DAYS = [
       { e: "🍶", tm: "Evening", t: "Golden Gai — dinner & bar-hopping", s: "idea" },
       { e: "🥃", t: "A whisky bar", s: "idea" } ] },
 
-  { id: "d17", dow: "Thu", n: "17", mo: "Dec", e: "🚦", c: TOKYO, title: "Tokyo Day 2: Shibuya", where: "Tokyo",
+  { id: "d17", city: "tokyo", iso: "2026-12-17", stay: {n:"Keio Plaza Hotel, Shinjuku", a:"2-2-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo"}, dow: "Thu", n: "17", mo: "Dec", e: "🚦", c: TOKYO, title: "Tokyo Day 2: Shibuya", where: "Tokyo",
     ev: [
       { e: "🚦", t: "Shibuya Crossing & the Hachikō statue", s: "idea" },
       { e: "🛍️", t: "Cat Street boutiques", s: "idea" },
@@ -181,7 +188,7 @@ const DAYS = [
       { e: "🏮", tm: "Evening", t: "Nonbei Yokocho — dinner", s: "idea" },
       { e: "🍣", t: "Sushi no Midori", s: "idea" } ] },
 
-  { id: "d18", dow: "Fri", n: "18", mo: "Dec", e: "🎭", c: TOKYO, title: "Tokyo Day 3: Ginza", where: "Tokyo",
+  { id: "d18", city: "tokyo", iso: "2026-12-18", stay: {n:"Keio Plaza Hotel, Shinjuku", a:"2-2-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo"}, dow: "Fri", n: "18", mo: "Dec", e: "🎭", c: TOKYO, title: "Tokyo Day 3: Ginza", where: "Tokyo",
     ev: [
       { e: "🕰️", t: "Wako Clock Tower", s: "idea" },
       { e: "✒️", t: "Kyukyodo — stationery", s: "idea" },
@@ -193,20 +200,20 @@ const DAYS = [
       { e: "🍢", tm: "Evening", t: "Oshamanbe Sakaba — dinner", s: "idea" },
       { e: "🥃", t: "Whisky bar (Hibiya Bar / The Punch Room)", s: "idea" } ] },
 
-  { id: "d19", dow: "Sat", n: "19", mo: "Dec", e: "♨️", c: TOKYO, title: "Tokyo Day 4: move to the onsen", where: "Tokyo",
+  { id: "d19", city: "tokyo", iso: "2026-12-19", stay: {n:"Onsen Ryokan Yuen Shinjuku", a:"5-3-18 Shinjuku, Shinjuku-ku, Tokyo"}, dow: "Sat", n: "19", mo: "Dec", e: "♨️", c: TOKYO, title: "Tokyo Day 4: move to the onsen", where: "Tokyo",
     ev: [
       { e: "🧳", tm: "By 11:00", t: "Check out Keio Plaza", s: "lock" },
       { e: "🥟", t: "Gyopao Gyoza — lunch", s: "idea" },
       { e: "🏨", tm: "15:00", t: "Check in at Onsen Ryokan Yuen Shinjuku", n: "Breakfast included.", s: "lock" },
       { e: "♨️", tm: "Evening", t: "Hot-spring bath & dinner at the ryokan", s: "lock" } ] },
 
-  { id: "d20", dow: "Sun", n: "20", mo: "Dec", e: "🍜", c: TOKYO, title: "Tokyo Day 5: slow day", where: "Tokyo",
+  { id: "d20", city: "tokyo", iso: "2026-12-20", stay: {n:"Onsen Ryokan Yuen Shinjuku", a:"5-3-18 Shinjuku, Shinjuku-ku, Tokyo"}, dow: "Sun", n: "20", mo: "Dec", e: "🍜", c: TOKYO, title: "Tokyo Day 5: slow day", where: "Tokyo",
     ev: [
       { e: "🍳", t: "Breakfast at the ryokan", s: "lock" },
       { e: "🍜", t: "Soba Kura — lunch", s: "idea" },
       { e: "♨️", tm: "Evening", t: "Onsen & dinner at the ryokan", s: "lock" } ] },
 
-  { id: "d21", dow: "Mon", n: "21", mo: "Dec", e: "✈️", c: TR, title: "Tokyo → Hong Kong", where: "Tokyo → Hong Kong",
+  { id: "d21", city: "hk", iso: "2026-12-21", stay: {n:"Regal Airport Hotel", a:"9 Cheong Tat Road, Chek Lap Kok, Hong Kong"}, dow: "Mon", n: "21", mo: "Dec", e: "✈️", c: TR, title: "Tokyo → Hong Kong", where: "Tokyo → Hong Kong",
     ev: [
       { e: "🧳", t: "Check out the ryokan", s: "lock" },
       { e: "🚆", t: "Head to Narita", n: "Allow about 2.5 hours.", s: "chk" },
@@ -215,7 +222,7 @@ const DAYS = [
       { e: "🧳", t: "Hand the checkers bag (LUG-C) to Zee", s: "lock" },
       { e: "🏨", t: "Check in at the Regal Airport Hotel", n: "", s: "lock" } ] },
 
-  { id: "d22", dow: "Tue", n: "22", mo: "Dec", e: "🚄", c: GZ, title: "Hong Kong → Guangzhou", where: "Hong Kong → Guangzhou",
+  { id: "d22", city: "gz", iso: "2026-12-22", stay: {n:"The Ritz-Carlton, Guangzhou", a:"3 Xing'an Road, Zhujiang New Town, Tianhe District, Guangzhou"}, dow: "Tue", n: "22", mo: "Dec", e: "🚄", c: GZ, title: "Hong Kong → Guangzhou", where: "Hong Kong → Guangzhou",
     ev: [
       { e: "🧳", tm: "~09:00", t: "Check out the Regal Airport Hotel", s: "lock" },
       { e: "🚆", t: "Airport Express to Kowloon, walk to West Kowloon HSR", n: "Arrive about an hour early for border and customs checks.", s: "chk" },
@@ -224,64 +231,64 @@ const DAYS = [
       { e: "🏨", t: "Check in at The Ritz-Carlton, Guangzhou", n: "Zhujiang New Town. Free cancellation to 21 Dec.", s: "lock" },
       { e: "📲", t: "WeChat Pay & Alipay; switch the VPN on", n: "Google & WhatsApp are blocked in China.", s: "chk" } ] },
 
-  { id: "d23", dow: "Wed", n: "23", mo: "Dec", e: "🏙️", c: GZ, title: "Guangzhou", where: "Guangzhou",
+  { id: "d23", city: "gz", iso: "2026-12-23", stay: {n:"The Ritz-Carlton, Guangzhou", a:"3 Xing'an Road, Zhujiang New Town, Tianhe District, Guangzhou"}, dow: "Wed", n: "23", mo: "Dec", e: "🏙️", c: GZ, title: "Guangzhou", where: "Guangzhou",
     ev: [
       { e: "🏙️", t: "Free day — Zhujiang New Town & Tianhe", s: "idea" },
       { e: "🌃", tm: "Evening", t: "Canton Tower / Pearl River waterfront", s: "idea" } ] },
 
-  { id: "d24", dow: "Thu", n: "24", mo: "Dec", e: "🍽️", c: HK, title: "Guangzhou → Hong Kong", where: "Guangzhou → Hong Kong",
+  { id: "d24", city: "hk", iso: "2026-12-24", stay: {n:"Hopewell Hotel \u5408\u548c\u9152\u5e97, Wan Chai", a:"15 Kennedy Road, Wan Chai, Hong Kong"}, dow: "Thu", n: "24", mo: "Dec", e: "🍽️", c: HK, title: "Guangzhou → Hong Kong", where: "Guangzhou → Hong Kong",
     ev: [
       { e: "🧳", t: "Check out the Ritz-Carlton", s: "lock" },
       { e: "🚄", t: "High-speed train back to Hong Kong", s: "chk" },
       { e: "🏨", t: "Check in at Hopewell Hotel 合和酒店, Wan Chai", n: "Enter via Level 18; check-in on Level 19. MTR Wan Chai, Exit D. ", s: "lock" },
       { e: "🍽️", tm: "Evening", t: "Dinner with Christina", s: "lock" } ] },
 
-  { id: "d25", dow: "Fri", n: "25", mo: "Dec", e: "🎄", c: HK, title: "Christmas in Hong Kong", where: "Hong Kong",
+  { id: "d25", city: "hk", iso: "2026-12-25", stay: {n:"Hopewell Hotel \u5408\u548c\u9152\u5e97, Wan Chai", a:"15 Kennedy Road, Wan Chai, Hong Kong"}, dow: "Fri", n: "25", mo: "Dec", e: "🎄", c: HK, title: "Christmas in Hong Kong", where: "Hong Kong",
     ev: [
       { e: "🍽️", tm: "Lunch", t: "深井 (Sham Tseng)", s: "lock" },
       { e: "🎄", t: "Christmas Day — afternoon & evening open", s: "idea" } ] },
 
-  { id: "d26", dow: "Sat", n: "26", mo: "Dec", e: "💍", c: WED, title: "WEDDING DAY", where: "Hong Kong",
+  { id: "d26", city: "hk", iso: "2026-12-26", stay: {n:"Hopewell Hotel \u5408\u548c\u9152\u5e97, Wan Chai", a:"15 Kennedy Road, Wan Chai, Hong Kong"}, dow: "Sat", n: "26", mo: "Dec", e: "💍", c: WED, title: "WEDDING DAY", where: "Hong Kong",
     note: "The whole reason for the trip.",
     ev: [
       { e: "💍", t: "Amos & Jessica's wedding, Hong Kong", s: "lock" },
       { e: "⛪", t: "Confirm the church, banquet venue and times", n: "Blank in the source document — chase the couple.", s: "chk" },
       { e: "👗", t: "Confirm what to wear", s: "chk" } ] },
 
-  { id: "d27", dow: "Sun", n: "27", mo: "Dec", e: "🍽️", c: HK, title: "Hong Kong", where: "Hong Kong",
+  { id: "d27", city: "hk", iso: "2026-12-27", stay: {n:"Hopewell Hotel \u5408\u548c\u9152\u5e97, Wan Chai", a:"15 Kennedy Road, Wan Chai, Hong Kong"}, dow: "Sun", n: "27", mo: "Dec", e: "🍽️", c: HK, title: "Hong Kong", where: "Hong Kong",
     ev: [
       { e: "🍽️", tm: "Lunch", t: "With Andy & Cat", s: "lock" },
       { e: "🏙️", tm: "Afternoon", t: "沙田 (Sha Tin) with Andrew & Ally", s: "lock" } ] },
 
-  { id: "d28", dow: "Mon", n: "28", mo: "Dec", e: "🍵", c: HK, title: "Hong Kong", where: "Hong Kong",
+  { id: "d28", city: "hk", iso: "2026-12-28", stay: {n:"Hopewell Hotel \u5408\u548c\u9152\u5e97, Wan Chai", a:"15 Kennedy Road, Wan Chai, Hong Kong"}, dow: "Mon", n: "28", mo: "Dec", e: "🍵", c: HK, title: "Hong Kong", where: "Hong Kong",
     ev: [
       { e: "🍵", tm: "Morning", t: "飲茶 (dim sum) with Bonnie Tam", s: "lock" },
       { e: "🍽️", tm: "Evening", t: "Dinner with 十姐", s: "lock" } ] },
 
-  { id: "d29", dow: "Tue", n: "29", mo: "Dec", e: "🧧", c: HK, title: "Hong Kong", where: "Hong Kong",
+  { id: "d29", city: "hk", iso: "2026-12-29", stay: {n:"Hopewell Hotel \u5408\u548c\u9152\u5e97, Wan Chai", a:"15 Kennedy Road, Wan Chai, Hong Kong"}, dow: "Tue", n: "29", mo: "Dec", e: "🧧", c: HK, title: "Hong Kong", where: "Hong Kong",
     ev: [
       { e: "🍵", tm: "Morning", t: "飲茶 with Edward", s: "lock" },
       { e: "🧧", t: "Visit 阿嬸", s: "lock" },
       { e: "🍸", tm: "Happy hour", t: "With Ronnie", s: "lock" },
       { e: "🍽️", tm: "Evening", t: "Dinner with Amos & 寶兒", s: "lock" } ] },
 
-  { id: "d30", dow: "Wed", n: "30", mo: "Dec", e: "🎡", c: HK, title: "Hong Kong", where: "Hong Kong",
+  { id: "d30", city: "hk", iso: "2026-12-30", stay: {n:"Hopewell Hotel \u5408\u548c\u9152\u5e97, Wan Chai", a:"15 Kennedy Road, Wan Chai, Hong Kong"}, dow: "Wed", n: "30", mo: "Dec", e: "🎡", c: HK, title: "Hong Kong", where: "Hong Kong",
     ev: [
       { e: "🎡", tm: "Afternoon", t: "Out with Zee", s: "lock" } ] },
 
-  { id: "d31", dow: "Thu", n: "31", mo: "Dec", e: "🛫", c: TR, title: "Danny flies home", where: "Hong Kong → Toronto",
+  { id: "d31", city: "hk", iso: "2026-12-31", dow: "Thu", n: "31", mo: "Dec", e: "🛫", c: TR, title: "Danny flies home", where: "Hong Kong → Toronto",
     ev: [
       { e: "🛫", tm: "11:05", t: "CX 828 Hong Kong (T1) → Toronto (YYZ T3)", n: "Danny only. Rescheduled from 10:25 — new times 11:05 → 12:35.", s: "lock" },
       { e: "✈️", tm: "12:35", t: "Land Toronto", s: "lock" },
       { e: "🏨", t: "Frances stays on in Hong Kong", s: "lock" } ] },
 
-  { id: "j1", dow: "Fri–Wed", n: "1–13", mo: "Jan", e: "🏠", c: HK, wide: true, title: "Frances in Hong Kong", where: "Hong Kong",
+  { id: "j1", city: "hk", dow: "Fri–Wed", n: "1–13", mo: "Jan", e: "🏠", c: HK, wide: true, title: "Frances in Hong Kong", where: "Hong Kong",
     ev: [
       { e: "🏠", t: "Frances stays on — time with family & friends", s: "idea" },
       { e: "❓", t: "Sort accommodation for 1–13 Jan", n: "The Hopewell booking ends on 31 Dec.", s: "chk" },
       { e: "🛫", t: "She flies home on 14 Jan — see the next day", s: "lock" } ] },
 
-  { id: "j14", dow: "Thu", n: "14", mo: "Jan", e: "🛫", c: TR, title: "Frances flies home", where: "Hong Kong → Toronto",
+  { id: "j14", city: "hk", iso: "2027-01-14", dow: "Thu", n: "14", mo: "Jan", e: "🛫", c: TR, title: "Frances flies home", where: "Hong Kong → Toronto",
     ev: [
       { e: "🛫", tm: "11:05", t: "CX 828 Hong Kong (T1) → Toronto (YYZ T3)", n: "Frances only. Rescheduled from 10:25 — new times 11:05 → 12:35.", s: "lock" },
       { e: "✈️", tm: "12:35", t: "Land Toronto", s: "lock" } ] }
@@ -296,6 +303,72 @@ const WHO = {
   j1: { piggy: "Stays on in Hong Kong until 14 Jan." },
   j14: { piggy: "Flies Hong Kong → Toronto on CX 828 (11:05 → 12:35)." }
 };
+
+/* ---------- weather (live, keyless: Open-Meteo) + hotel maps ---------- */
+const CITIES = {
+  toronto: { name: "Toronto", lat: 43.6532, lon: -79.3832, tz: "America/Toronto" },
+  tokyo:   { name: "Tokyo", lat: 35.6938, lon: 139.7034, tz: "Asia/Tokyo" },
+  gz:      { name: "Guangzhou", lat: 23.1200, lon: 113.3200, tz: "Asia/Shanghai" },
+  hk:      { name: "Hong Kong", lat: 22.2775, lon: 114.1733, tz: "Asia/Hong_Kong" }
+};
+/* late-December climate normals, used when the date is beyond the forecast window */
+const NORMALS = { toronto: "1\u00b0 / \u22125\u00b0", tokyo: "12\u00b0 / 2\u00b0", gz: "20\u00b0 / 11\u00b0", hk: "20\u00b0 / 13\u00b0" };
+const WX = {};
+function wmo(c) {
+  if (c === 0) return { i: "\u2600\ufe0f", l: "clear" };
+  if (c === 1) return { i: "\ud83c\udf24\ufe0f", l: "mainly clear" };
+  if (c === 2) return { i: "\u26c5", l: "partly cloudy" };
+  if (c === 3) return { i: "\u2601\ufe0f", l: "overcast" };
+  if (c === 45 || c === 48) return { i: "\ud83c\udf2b\ufe0f", l: "fog" };
+  if (c >= 51 && c <= 57) return { i: "\ud83c\udf26\ufe0f", l: "drizzle" };
+  if (c >= 61 && c <= 67) return { i: "\ud83c\udf27\ufe0f", l: "rain" };
+  if (c >= 71 && c <= 77) return { i: "\ud83c\udf28\ufe0f", l: "snow" };
+  if (c >= 80 && c <= 82) return { i: "\ud83c\udf26\ufe0f", l: "rain showers" };
+  if (c === 85 || c === 86) return { i: "\ud83c\udf28\ufe0f", l: "snow showers" };
+  if (c >= 95) return { i: "\u26c8\ufe0f", l: "thunderstorm" };
+  return { i: "\ud83c\udf21\ufe0f", l: "mixed" };
+}
+function loadWeather() {
+  Object.keys(CITIES).forEach(function (key) {
+    var c = CITIES[key];
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + c.lat + "&longitude=" + c.lon +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&timezone=" + encodeURIComponent(c.tz) + "&forecast_days=16";
+    fetch(url).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) {
+        var byDate = {}, dd = j.daily;
+        dd.time.forEach(function (t, i) {
+          byDate[t] = { code: dd.weather_code[i], tmax: dd.temperature_2m_max[i],
+                        tmin: dd.temperature_2m_min[i], pop: dd.precipitation_probability_max[i] };
+        });
+        WX[key] = byDate;
+        renderWeather();
+      }).catch(function () {});
+  });
+}
+function renderWeather() {
+  var el = document.getElementById("wx");
+  if (!el) return;
+  var d = DAYS[cur], city = d.city;
+  if (!city) { el.innerHTML = ""; return; }
+  var cinfo = CITIES[city], w = d.iso && WX[city] ? WX[city][d.iso] : null;
+  if (w && w.tmax != null) {
+    var m = wmo(w.code);
+    el.innerHTML = '<span class="wxchip">' + m.i + " " + Math.round(w.tmax) + "\u00b0 / " + Math.round(w.tmin) +
+      '\u00b0<span class="wxl"> \u00b7 ' + m.l + (w.pop != null ? " \u00b7 " + w.pop + "% rain" : "") +
+      '</span></span><span class="wxsrc">Forecast \u00b7 Open-Meteo</span>';
+  } else {
+    el.innerHTML = '<span class="wxchip">\ud83c\udf21\ufe0f Typical ' + cinfo.name + " in December: " +
+      NORMALS[city] + '</span><span class="wxsrc">Climate normal \u2014 a live forecast appears within 16 days</span>';
+  }
+}
+function stayHtml(d) {
+  if (!d.stay) return "";
+  var q = encodeURIComponent(d.stay.n + ", " + d.stay.a);
+  return '<a class="stay" href="https://www.google.com/maps/search/?api=1&query=' + q +
+    '" target="_blank" rel="noopener"><span class="pin">\ud83d\udccd</span>' + d.stay.n +
+    '<span class="mapl">Map \u2197</span></a>';
+}
 
 /* ---------- state ---------- */
 let cur = 0;
@@ -318,7 +391,8 @@ function evHtml(v) {
 function renderPanel() {
   const d = DAYS[cur];
   $("panel").style.setProperty("--c", d.c);
-  $("panel").innerHTML = `<div class="phead"><h2>${d.e} ${d.dow}, ${d.mo} ${d.n}: ${d.title}</h2><span class="where">${d.where}</span></div>${d.note ? `<p class="pnote">${d.note}</p>` : ""}${whoHtml(d)}<ul class="tl">${d.ev.map(evHtml).join("")}</ul>`;
+  $("panel").innerHTML = `<div class="phead"><h2>${d.e} ${d.dow}, ${d.mo} ${d.n}: ${d.title}</h2><span class="where">${d.where}</span></div>${d.note ? `<p class="pnote">${d.note}</p>` : ""}${stayHtml(d)}<div class="wx" id="wx"></div>${whoHtml(d)}<ul class="tl">${d.ev.map(evHtml).join("")}</ul>`;
+  renderWeather();
   $("prev").disabled = cur === 0; $("next").disabled = cur === DAYS.length - 1;
 }
 function renderAll() { renderTiles(); renderPanel(); }
@@ -339,6 +413,7 @@ $("next").onclick = () => { if (cur < DAYS.length - 1) { cur++; renderTiles(); r
 })();
 
 renderAll();
+loadWeather();
 </script>
 
 </body></html>
