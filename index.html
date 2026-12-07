@@ -135,22 +135,25 @@ h1 { font-size: clamp(1.8rem, 4.8vw, 2.3rem); font-weight: 700; letter-spacing: 
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cd-grp.days .cd-strip b { color: #0F1B1F; } }
 :root[data-theme="dark"] .cd-grp.days .cd-strip b { color: #0F1B1F; }
 @media (prefers-reduced-motion: reduce) { .cd-colon { animation: none; } }
-/* ---------- world clocks (round faces, live hands) ---------- */
-.corner { flex: 0 0 auto; margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-.wclock { display: flex; gap: 7px; background: var(--surface); border: 1px solid var(--line);
-          border-radius: 14px; padding: 8px 10px 6px; }
-.wc { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.wc svg { display: block; width: 54px; height: 54px; }
-.wc .face { fill: var(--frost); stroke: var(--line); stroke-width: 1; }
-.wc line { transform-box: fill-box; transform-origin: center bottom; }
-.wc .h12 { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
-.wc .h60 { stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; }
-.wc .hsec { stroke: var(--festive); stroke-width: 1.1; stroke-linecap: round; }
-.wc .pin { fill: var(--festive); }
-.wc span { font-size: 8.5px; font-weight: 700; letter-spacing: .09em; color: var(--muted); }
+/* ---------- world clocks (digital, one line) ---------- */
+.corner { flex: 0 0 auto; margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 9px; }
+.wclock { display: flex; gap: 3px; background: var(--surface); border: 1px solid var(--line);
+          border-radius: 12px; padding: 6px 9px 7px; }
+.wc { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0 5px; }
+.wc + .wc { border-left: 1px solid var(--line); }
+.wc-c { font-size: 8.5px; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
+.wc-r { display: flex; align-items: baseline; gap: 3px; }
+.wc-t { font-size: 12px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.wc-a { font-size: 8.5px; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
 @media (max-width: 620px) {
   .top > div:first-child { flex-basis: 100%; }
   .corner { margin-top: 4px; }
+  .wclock { width: 100%; }
+  .wc { flex: 1; padding: 0; }
+  .wc + .wc { border-left: 1px solid var(--line); }
+  .wc-t { font-size: 15px; }
+  .wc-a { font-size: 10px; }
+  .wc-c { font-size: 9.5px; }
 }
 
 
@@ -183,7 +186,7 @@ h1 { font-size: clamp(1.8rem, 4.8vw, 2.3rem); font-weight: 700; letter-spacing: 
         <span class="cd-colon">:</span>
         <div class="cd-grp"><span class="cd-drums" id="cdSecs"></span><b class="cd-u">s</b></div>
       </div>
-      <div class="wclock" id="wclock" aria-label="World clocks"><div class="wc" data-tz="America/Toronto" title="Toronto"><span>TOR</span><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="face" cx="20" cy="20" r="19"/><line class="h12" x1="20" y1="20" x2="20" y2="9.5"/><line class="h60" x1="20" y1="20" x2="20" y2="4.5"/><line class="hsec" x1="20" y1="20" x2="20" y2="3.5"/><circle class="pin" cx="20" cy="20" r="1.5"/></svg></div><div class="wc" data-tz="America/Vancouver" title="Vancouver"><span>YVR</span><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="face" cx="20" cy="20" r="19"/><line class="h12" x1="20" y1="20" x2="20" y2="9.5"/><line class="h60" x1="20" y1="20" x2="20" y2="4.5"/><line class="hsec" x1="20" y1="20" x2="20" y2="3.5"/><circle class="pin" cx="20" cy="20" r="1.5"/></svg></div><div class="wc" data-tz="Asia/Tokyo" title="Japan (Tokyo)"><span>TYO</span><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="face" cx="20" cy="20" r="19"/><line class="h12" x1="20" y1="20" x2="20" y2="9.5"/><line class="h60" x1="20" y1="20" x2="20" y2="4.5"/><line class="hsec" x1="20" y1="20" x2="20" y2="3.5"/><circle class="pin" cx="20" cy="20" r="1.5"/></svg></div><div class="wc" data-tz="Asia/Hong_Kong" title="Hong Kong"><span>HKG</span><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="face" cx="20" cy="20" r="19"/><line class="h12" x1="20" y1="20" x2="20" y2="9.5"/><line class="h60" x1="20" y1="20" x2="20" y2="4.5"/><line class="hsec" x1="20" y1="20" x2="20" y2="3.5"/><circle class="pin" cx="20" cy="20" r="1.5"/></svg></div></div>
+      <div class="wclock" id="wclock" aria-label="World clocks"><div class="wc" data-tz="America/Toronto" title="Toronto"><span class="wc-c">TOR</span><span class="wc-r"><span class="wc-t">--:--:--</span><span class="wc-a">AM</span></span></div><div class="wc" data-tz="America/Vancouver" title="Vancouver"><span class="wc-c">VAN</span><span class="wc-r"><span class="wc-t">--:--:--</span><span class="wc-a">AM</span></span></div><div class="wc" data-tz="Asia/Tokyo" title="Tokyo, Japan"><span class="wc-c">TOK</span><span class="wc-r"><span class="wc-t">--:--:--</span><span class="wc-a">AM</span></span></div><div class="wc" data-tz="Asia/Hong_Kong" title="Hong Kong"><span class="wc-c">HKG</span><span class="wc-r"><span class="wc-t">--:--:--</span><span class="wc-a">AM</span></span></div></div></div>
       </div>
     </div>
     <div class="count" id="cdMsg" aria-live="polite" hidden></div>
@@ -557,28 +560,28 @@ $("next").onclick = () => { if (cur < DAYS.length - 1) { cur++; renderTiles(); r
   addEventListener("resize", function () { build(); tick(); });
 })();
 
-/* ---------- world clocks ---------- */
+/* ---------- world clocks: current time per city ---------- */
 (function () {
-  const faces = Array.prototype.slice.call(document.querySelectorAll(".wc"));
-  if (!faces.length) return;
-  const fmts = faces.map(el => {
+  const cells = Array.prototype.slice.call(document.querySelectorAll(".wc"));
+  if (!cells.length) return;
+  const fmts = cells.map(function (el) {
     try {
       return new Intl.DateTimeFormat("en-GB", {
-        timeZone: el.dataset.tz, hour: "2-digit", minute: "2-digit", second: "2-digit",
-        hourCycle: "h23"
+        timeZone: el.dataset.tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
       });
     } catch (e) { return null; }
   });
   function set() {
     const now = new Date();
-    faces.forEach(function (el, i) {
+    cells.forEach(function (el, i) {
       const f = fmts[i]; if (!f) return;
       const p = {};
       f.formatToParts(now).forEach(function (x) { p[x.type] = x.value; });
-      const h = (+p.hour % 12), m = +p.minute, s = +p.second;
-      el.querySelector(".h12").style.transform = "rotate(" + (h * 30 + m * 0.5) + "deg)";
-      el.querySelector(".h60").style.transform = "rotate(" + (m * 6 + s * 0.1) + "deg)";
-      el.querySelector(".hsec").style.transform = "rotate(" + (s * 6) + "deg)";
+      const h24 = +p.hour;
+      let h12 = h24 % 12; if (h12 === 0) h12 = 12;
+      el.querySelector(".wc-t").textContent =
+        String(h12).padStart(2, "0") + ":" + p.minute + ":" + p.second;
+      el.querySelector(".wc-a").textContent = h24 < 12 ? "AM" : "PM";
     });
   }
   set();
