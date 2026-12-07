@@ -1,0 +1,344 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hong Kong, Japan &amp; China — Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a header with a live countdown, a row of tappable day tiles, one day timeline at a time, then earlier/later navigation. */
+:root {
+  --bg: #F1F5F6;
+  --surface: #FFFFFF;
+  --ink: #14262B;
+  --muted: #566B70;
+  --line: #D3DEE0;
+  --frost: #E3EEF0;
+  --rh: #3B6EA5;
+  --barrie: #1F5A4C;
+  --rh-bg: #E2ECF7;
+  --lock: #5B3FA0;
+  --lock-bg: #ECE6F8;
+  --barrie-bg: #DCEEE8;
+  --festive: #B8322E;
+  --festive-bg: #FBE6E4;
+  --gold: #8F5300;
+  --gold-bg: #FBEFD9;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1B1F; --surface: #16272C; --ink: #E6EEEF; --muted: #96ABB0; --line: #2A3F45; --frost: #1B3238;
+    --rh: #7FA9D9; --rh-bg: #1B2D42; --lock: #BBA8F2; --lock-bg: #2A2144; --barrie-bg: #173229; --barrie: #5FB59F; --festive: #F08A82; --festive-bg: #3A1D1E; --gold: #E8B15A; --gold-bg: #33280F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1B1F; --surface: #16272C; --ink: #E6EEEF; --muted: #96ABB0; --line: #2A3F45; --frost: #1B3238;
+  --rh: #7FA9D9; --rh-bg: #1B2D42; --lock: #BBA8F2; --lock-bg: #2A2144; --barrie-bg: #173229; --barrie: #5FB59F; --festive: #F08A82; --festive-bg: #3A1D1E; --gold: #E8B15A; --gold-bg: #33280F;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 820px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--festive); outline-offset: 2px; }
+
+.top { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: flex-end; }
+h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -0.02em; }
+.sub { color: var(--muted); margin: 8px 0 0; }
+.count { background: var(--festive-bg); color: var(--festive); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); gap: 6px; margin-top: 24px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-bottom: 4px solid var(--c); border-radius: 10px; padding: 8px 2px; text-align: center; cursor: pointer; line-height: 1.2; transition: transform .15s; position: relative; }
+.tile:hover { transform: translateY(-2px); }
+.tile.wide { grid-column: span 2; }
+.tile .e { font-size: 1.4rem; display: block; }
+.tile .d { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+.tile .n { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; display: block; font-variant-numeric: tabular-nums; }
+.tile.wide .n { font-size: .95rem; }
+.tile[aria-selected="true"] { background: var(--c); border-color: var(--c); transform: translateY(-2px); }
+.tile[aria-selected="true"] .d, .tile[aria-selected="true"] .n { color: #fff; }
+.legend { font-size: 12px; color: var(--muted); margin: 12px 2px 0; display: flex; gap: 16px; flex-wrap: wrap; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+
+.panel { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px clamp(16px, 4vw, 28px) 24px; border-top: 6px solid var(--c); }
+.phead { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.phead h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+.where { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.pnote { color: var(--muted); margin: 6px 0 0; font-size: 14px; }
+.tl { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; }
+.ev { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; position: relative; padding-bottom: 14px; }
+.ev:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line); }
+.ev .em { width: 44px; height: 44px; border-radius: 50%; background: var(--frost); display: grid; place-items: center; font-size: 1.3rem; }
+.ev.idea .em { background: var(--gold-bg); }
+.ev .body { min-width: 0; padding-top: 2px; overflow-wrap: anywhere; }
+.ev .tm { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.ev .tt { font-weight: 600; }
+.ev .nn { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.subl { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+.ev a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ev a:hover, .ev a:focus-visible { color: var(--festive); }
+.pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
+.pill.lock { background: var(--lock-bg); color: var(--lock); }
+.pill.idea { background: var(--gold-bg); color: var(--gold); }
+.pill.chk { background: var(--festive-bg); color: var(--festive); }
+
+.pn { font-weight: 600; padding: 0 6px; border-radius: 4px; white-space: nowrap; }
+.pn-foxy { color: var(--rh); background: var(--rh-bg); }
+.pn-piggy { color: var(--barrie); background: var(--barrie-bg); }
+.pn-zee { color: var(--festive); background: var(--festive-bg); }
+.whorow { margin-top: 14px; display: grid; gap: 8px; padding: 12px 14px; background: var(--bg); border-radius: 10px; }
+.wr { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 13px; }
+.wr .pn { text-align: center; padding: 1px 0; }
+.wr span:last-child { overflow-wrap: anywhere; }
+
+.nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.nav button { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
+.nav button:hover:not(:disabled) { border-color: var(--ink); }
+.nav button:disabled { opacity: .35; cursor: default; }
+
+.foot { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 12px; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .tiles { gap: 3px; }
+  .tile { padding: 6px 0; border-radius: 8px; }
+  .tile .e { font-size: 1.1rem; }
+  .tile .d { font-size: 9px; }
+  .tile .n { font-size: .95rem; }
+  .tile.wide .n { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <h1>Hong Kong, Japan &amp; China 🎊</h1>
+        <p class="sub">Monday, Dec 14, 2026 to Thursday, Jan 14, 2027 · Amos &amp; Jessica's wedding, 26 Dec</p>
+      </div>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+    <div class="tiles" id="tiles" role="tablist" aria-label="Pick a day"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--rh)"></span>Tokyo</span>
+      <span><span class="dot" style="background:var(--gold)"></span>Guangzhou</span>
+      <span><span class="dot" style="background:var(--barrie)"></span>Hong Kong</span>
+      <span><span class="dot" style="background:var(--lock)"></span>In transit</span>
+      <span><span class="dot" style="background:var(--festive)"></span>Wedding</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="panel" id="panel" role="tabpanel"></div>
+    <div class="nav"><button type="button" id="prev">← Earlier</button><button type="button" id="next">Later →</button></div>
+  </main>
+
+  <div class="foot">Drafted with AI assistance. Check times, hours and bookings before relying on them.</div>
+</div>
+
+<script>
+const TOKYO = "var(--rh)", GZ = "var(--gold)", HK = "var(--barrie)", TR = "var(--lock)", WED = "var(--festive)";
+/* s: "lock" = confirmed booking, "idea" = suggestion, "chk" = confirm before relying on it */
+const DAYS = [
+  { id: "d14", dow: "Mon", n: "14", mo: "Dec", e: "🛫", c: TR, title: "Fly out", where: "Toronto → in the air",
+    note: "The flight departs just after midnight — that is the night of Sunday 13 Dec.",
+    ev: [
+      { e: "⏰", tm: "~21:30 Sun 13", t: "Be at Toronto Pearson, Terminal 3", n: "Three hours before a long-haul departure.", s: "chk" },
+      { e: "🛫", tm: "00:35", t: "CX 829 Toronto (T3) → Hong Kong (T1)", n: "Nonstop, 15 h 35 m. Economy, seats 47D / 47E.", s: "lock" },
+      { e: "🧳", t: "Bags: 1 carry-on (7 kg) + 2 checked (23 kg each)", s: "lock" } ] },
+
+  { id: "d15", dow: "Tue", n: "15", mo: "Dec", e: "✈️", c: TR, title: "Arrive Hong Kong, fly on to Tokyo", where: "Hong Kong → Tokyo",
+    ev: [
+      { e: "✈️", tm: "05:10", t: "Land Hong Kong (T1), CX 829", s: "lock" },
+      { e: "🧳", t: "Drop the checkers bag (LUG-C) with Alric", n: "Hand over the SIM cards and settle the HSBC Red Mastercard with Zee.", s: "lock" },
+      { e: "🛫", tm: "10:00", t: "CX 450 Hong Kong (T1) → Tokyo Narita (T2)", n: "Business, seats 14A / 14C.", s: "lock" },
+      { e: "✈️", tm: "15:30", t: "Zee lands Tokyo Narita on CX 520", n: "She joins the Japan leg.", s: "lock" },
+      { e: "✈️", tm: "16:50", t: "Land Tokyo Narita (T2)", s: "lock" },
+      { e: "🚆", t: "Narita → Shinjuku (N'EX or airport bus)", n: "Allow about 1 to 1.5 hours.", s: "chk" },
+      { e: "🏨", t: "Check in at Keio Plaza Hotel, Shinjuku", n: "", s: "lock" } ] },
+
+  { id: "d16", dow: "Wed", n: "16", mo: "Dec", e: "🏮", c: TOKYO, title: "Tokyo Day 1: Shinjuku", where: "Tokyo",
+    note: "Loose plan — pick and choose.",
+    ev: [
+      { e: "🏞️", t: "Shinjuku Gyoen Park", n: "Small entry fee; check the opening days.", s: "idea" },
+      { e: "☕", t: "Tajimaya Coffee", s: "idea" },
+      { e: "🛍️", t: "Shinjuku-sanchome small shops", s: "idea" },
+      { e: "🍣", t: "Ko Sushi — lunch", s: "idea" },
+      { e: "🦖", t: "Godzilla Head & the Giant 3D Cat", n: "Godzilla sits atop the Hotel Gracery, Shinjuku.", s: "idea" },
+      { e: "🍶", tm: "Evening", t: "Golden Gai — dinner & bar-hopping", s: "idea" },
+      { e: "🥃", t: "A whisky bar", s: "idea" } ] },
+
+  { id: "d17", dow: "Thu", n: "17", mo: "Dec", e: "🚦", c: TOKYO, title: "Tokyo Day 2: Shibuya", where: "Tokyo",
+    ev: [
+      { e: "🚦", t: "Shibuya Crossing & the Hachikō statue", s: "idea" },
+      { e: "🛍️", t: "Cat Street boutiques", s: "idea" },
+      { e: "🍜", t: "Ramen lunch", s: "idea" },
+      { e: "🌳", t: "Miyashita Park & Shibuya PARCO", s: "idea" },
+      { e: "🌇", tm: "Sunset ~16:30", t: "SHIBUYA SKY", n: "Book a sunset slot in advance — it sells out.", s: "chk" },
+      { e: "🏮", tm: "Evening", t: "Nonbei Yokocho — dinner", s: "idea" },
+      { e: "🍣", t: "Sushi no Midori", s: "idea" } ] },
+
+  { id: "d18", dow: "Fri", n: "18", mo: "Dec", e: "🎭", c: TOKYO, title: "Tokyo Day 3: Ginza", where: "Tokyo",
+    ev: [
+      { e: "🕰️", t: "Wako Clock Tower", s: "idea" },
+      { e: "✒️", t: "Kyukyodo — stationery", s: "idea" },
+      { e: "📓", t: "Ginza Itoya", s: "idea" },
+      { e: "🍜", t: "Godaime Hanayama Udon — lunch", s: "idea" },
+      { e: "🎭", t: "Kabukiza Theatre", n: "Single-act tickets available.", s: "chk" },
+      { e: "☕", t: "Café de L'Ambre", s: "idea" },
+      { e: "🏙️", t: "GINZA SIX rooftop", s: "idea" },
+      { e: "🍢", tm: "Evening", t: "Oshamanbe Sakaba — dinner", s: "idea" },
+      { e: "🥃", t: "Whisky bar (Hibiya Bar / The Punch Room)", s: "idea" } ] },
+
+  { id: "d19", dow: "Sat", n: "19", mo: "Dec", e: "♨️", c: TOKYO, title: "Tokyo Day 4: move to the onsen", where: "Tokyo",
+    ev: [
+      { e: "🧳", tm: "By 11:00", t: "Check out Keio Plaza", s: "lock" },
+      { e: "🥟", t: "Gyopao Gyoza — lunch", s: "idea" },
+      { e: "🏨", tm: "15:00", t: "Check in at Onsen Ryokan Yuen Shinjuku", n: "Breakfast included.", s: "lock" },
+      { e: "♨️", tm: "Evening", t: "Hot-spring bath & dinner at the ryokan", s: "lock" } ] },
+
+  { id: "d20", dow: "Sun", n: "20", mo: "Dec", e: "🍜", c: TOKYO, title: "Tokyo Day 5: slow day", where: "Tokyo",
+    ev: [
+      { e: "🍳", t: "Breakfast at the ryokan", s: "lock" },
+      { e: "🍜", t: "Soba Kura — lunch", s: "idea" },
+      { e: "♨️", tm: "Evening", t: "Onsen & dinner at the ryokan", s: "lock" } ] },
+
+  { id: "d21", dow: "Mon", n: "21", mo: "Dec", e: "✈️", c: TR, title: "Tokyo → Hong Kong", where: "Tokyo → Hong Kong",
+    ev: [
+      { e: "🧳", t: "Check out the ryokan", s: "lock" },
+      { e: "🚆", t: "Head to Narita", n: "Allow about 2.5 hours.", s: "chk" },
+      { e: "🛫", tm: "14:20", t: "JL 7025 (operated by Cathay) Narita (T2) → Hong Kong (T1)", n: "Premium Economy, seats 30D / 30E. Reconfirm — JAL sent a schedule-change notice.", s: "chk" },
+      { e: "✈️", tm: "18:50", t: "Land Hong Kong (T1)", s: "lock" },
+      { e: "🧳", t: "Hand the checkers bag (LUG-C) to Zee", s: "lock" },
+      { e: "🏨", t: "Check in at the Regal Airport Hotel", n: "", s: "lock" } ] },
+
+  { id: "d22", dow: "Tue", n: "22", mo: "Dec", e: "🚄", c: GZ, title: "Hong Kong → Guangzhou", where: "Hong Kong → Guangzhou",
+    ev: [
+      { e: "🧳", tm: "~09:00", t: "Check out the Regal Airport Hotel", s: "lock" },
+      { e: "🚆", t: "Airport Express to Kowloon, walk to West Kowloon HSR", n: "Arrive about an hour early for border and customs checks.", s: "chk" },
+      { e: "🚄", t: "High-speed train to Guangzhou East (~1 h 20 m)", n: "Book on the official 12306 app. Enter China on the 回鄉證.", s: "chk" },
+      { e: "🚕", t: "DiDi / taxi to the Ritz-Carlton (~15 min)", s: "chk" },
+      { e: "🏨", t: "Check in at The Ritz-Carlton, Guangzhou", n: "Zhujiang New Town. Free cancellation to 21 Dec.", s: "lock" },
+      { e: "📲", t: "WeChat Pay & Alipay; switch the VPN on", n: "Google & WhatsApp are blocked in China.", s: "chk" } ] },
+
+  { id: "d23", dow: "Wed", n: "23", mo: "Dec", e: "🏙️", c: GZ, title: "Guangzhou", where: "Guangzhou",
+    ev: [
+      { e: "🏙️", t: "Free day — Zhujiang New Town & Tianhe", s: "idea" },
+      { e: "🌃", tm: "Evening", t: "Canton Tower / Pearl River waterfront", s: "idea" } ] },
+
+  { id: "d24", dow: "Thu", n: "24", mo: "Dec", e: "🍽️", c: HK, title: "Guangzhou → Hong Kong", where: "Guangzhou → Hong Kong",
+    ev: [
+      { e: "🧳", t: "Check out the Ritz-Carlton", s: "lock" },
+      { e: "🚄", t: "High-speed train back to Hong Kong", s: "chk" },
+      { e: "🏨", t: "Check in at Hopewell Hotel 合和酒店, Wan Chai", n: "Enter via Level 18; check-in on Level 19. MTR Wan Chai, Exit D. ", s: "lock" },
+      { e: "🍽️", tm: "Evening", t: "Dinner with Christina", s: "lock" } ] },
+
+  { id: "d25", dow: "Fri", n: "25", mo: "Dec", e: "🎄", c: HK, title: "Christmas in Hong Kong", where: "Hong Kong",
+    ev: [
+      { e: "🍽️", tm: "Lunch", t: "深井 (Sham Tseng)", s: "lock" },
+      { e: "🎄", t: "Christmas Day — afternoon & evening open", s: "idea" } ] },
+
+  { id: "d26", dow: "Sat", n: "26", mo: "Dec", e: "💍", c: WED, title: "WEDDING DAY", where: "Hong Kong",
+    note: "The whole reason for the trip.",
+    ev: [
+      { e: "💍", t: "Amos & Jessica's wedding, Hong Kong", s: "lock" },
+      { e: "⛪", t: "Confirm the church, banquet venue and times", n: "Blank in the source document — chase the couple.", s: "chk" },
+      { e: "👗", t: "Confirm what to wear", s: "chk" } ] },
+
+  { id: "d27", dow: "Sun", n: "27", mo: "Dec", e: "🍽️", c: HK, title: "Hong Kong", where: "Hong Kong",
+    ev: [
+      { e: "🍽️", tm: "Lunch", t: "With Andy & Cat", s: "lock" },
+      { e: "🏙️", tm: "Afternoon", t: "沙田 (Sha Tin) with Andrew & Ally", s: "lock" } ] },
+
+  { id: "d28", dow: "Mon", n: "28", mo: "Dec", e: "🍵", c: HK, title: "Hong Kong", where: "Hong Kong",
+    ev: [
+      { e: "🍵", tm: "Morning", t: "飲茶 (dim sum) with Bonnie Tam", s: "lock" },
+      { e: "🍽️", tm: "Evening", t: "Dinner with 十姐", s: "lock" } ] },
+
+  { id: "d29", dow: "Tue", n: "29", mo: "Dec", e: "🧧", c: HK, title: "Hong Kong", where: "Hong Kong",
+    ev: [
+      { e: "🍵", tm: "Morning", t: "飲茶 with Edward", s: "lock" },
+      { e: "🧧", t: "Visit 阿嬸", s: "lock" },
+      { e: "🍸", tm: "Happy hour", t: "With Ronnie", s: "lock" },
+      { e: "🍽️", tm: "Evening", t: "Dinner with Amos & 寶兒", s: "lock" } ] },
+
+  { id: "d30", dow: "Wed", n: "30", mo: "Dec", e: "🎡", c: HK, title: "Hong Kong", where: "Hong Kong",
+    ev: [
+      { e: "🎡", tm: "Afternoon", t: "Out with Zee", s: "lock" } ] },
+
+  { id: "d31", dow: "Thu", n: "31", mo: "Dec", e: "🛫", c: TR, title: "Danny flies home", where: "Hong Kong → Toronto",
+    ev: [
+      { e: "🛫", tm: "11:05", t: "CX 828 Hong Kong (T1) → Toronto (YYZ T3)", n: "Danny only. Rescheduled from 10:25 — new times 11:05 → 12:35.", s: "lock" },
+      { e: "✈️", tm: "12:35", t: "Land Toronto", s: "lock" },
+      { e: "🏨", t: "Frances stays on in Hong Kong", s: "lock" } ] },
+
+  { id: "j1", dow: "Fri–Wed", n: "1–13", mo: "Jan", e: "🏠", c: HK, wide: true, title: "Frances in Hong Kong", where: "Hong Kong",
+    ev: [
+      { e: "🏠", t: "Frances stays on — time with family & friends", s: "idea" },
+      { e: "❓", t: "Sort accommodation for 1–13 Jan", n: "The Hopewell booking ends on 31 Dec.", s: "chk" },
+      { e: "🛫", t: "She flies home on 14 Jan — see the next day", s: "lock" } ] },
+
+  { id: "j14", dow: "Thu", n: "14", mo: "Jan", e: "🛫", c: TR, title: "Frances flies home", where: "Hong Kong → Toronto",
+    ev: [
+      { e: "🛫", tm: "11:05", t: "CX 828 Hong Kong (T1) → Toronto (YYZ T3)", n: "Frances only. Rescheduled from 10:25 — new times 11:05 → 12:35.", s: "lock" },
+      { e: "✈️", tm: "12:35", t: "Land Toronto", s: "lock" } ] }
+];
+
+/* ---------- who does what, only on the days the paths diverge ---------- */
+const WHO = {
+  d14: { foxy: "Flies Toronto → Hong Kong.", piggy: "Flies Toronto → Hong Kong." },
+  d15: { foxy: "Flies Hong Kong → Tokyo.", piggy: "Flies Hong Kong → Tokyo.", zee: "Flies Hong Kong → Tokyo on CX 520 (10:30 → 15:30) and joins the Japan leg." },
+  d21: { foxy: "Flies Tokyo → Hong Kong.", piggy: "Flies Tokyo → Hong Kong.", zee: "Flies Tokyo → Hong Kong on CX 527 (14:25 → 18:55). Trip ends for her here." },
+  d31: { foxy: "Flies Hong Kong → Toronto on CX 828 (11:05 → 12:35).", piggy: "Stays on in Hong Kong." },
+  j1: { piggy: "Stays on in Hong Kong until 14 Jan." },
+  j14: { piggy: "Flies Hong Kong → Toronto on CX 828 (11:05 → 12:35)." }
+};
+
+/* ---------- state ---------- */
+let cur = 0;
+const $ = id => document.getElementById(id);
+const pillText = { lock: "Confirmed", idea: "Idea 💡", chk: "Confirm 📞" };
+
+/* ---------- render ---------- */
+function renderTiles() {
+  $("tiles").innerHTML = DAYS.map((d, i) =>
+    `<button type="button" class="tile${d.wide ? " wide" : ""}" role="tab" aria-selected="${i === cur}" data-i="${i}" style="--c:${d.c}"><span class="e">${d.e}</span><span class="n">${d.n}</span><span class="d">${d.dow}</span></button>`).join("");
+}
+const hl = s => s.replace(/\b(Foxy|Piggy|Zee)\b/g, m => `<span class="pn pn-${m.toLowerCase()}">${m}</span>`);
+function whoHtml(d) {
+  const w = WHO[d.id]; if (!w) return "";
+  return `<div class="whorow">${w.foxy ? `<div class="wr"><span class="pn pn-foxy">Foxy</span><span>${hl(w.foxy)}</span></div>` : ""}${w.piggy ? `<div class="wr"><span class="pn pn-piggy">Piggy</span><span>${hl(w.piggy)}</span></div>` : ""}${w.zee ? `<div class="wr"><span class="pn pn-zee">Zee</span><span>${hl(w.zee)}</span></div>` : ""}</div>`;
+}
+function evHtml(v) {
+  return `<li class="ev ${v.s === "lock" ? "" : "idea"}"><div class="em">${v.e}</div><div class="body">${v.tm ? `<div class="tm">${v.tm}</div>` : ""}<div class="tt">${hl(v.t)}${v.s ? ` <span class="pill ${v.s}">${pillText[v.s]}</span>` : ""}</div>${v.n ? `<span class="nn">${hl(v.n)}</span>` : ""}</div></li>`;
+}
+function renderPanel() {
+  const d = DAYS[cur];
+  $("panel").style.setProperty("--c", d.c);
+  $("panel").innerHTML = `<div class="phead"><h2>${d.e} ${d.dow}, ${d.mo} ${d.n}: ${d.title}</h2><span class="where">${d.where}</span></div>${d.note ? `<p class="pnote">${d.note}</p>` : ""}${whoHtml(d)}<ul class="tl">${d.ev.map(evHtml).join("")}</ul>`;
+  $("prev").disabled = cur === 0; $("next").disabled = cur === DAYS.length - 1;
+}
+function renderAll() { renderTiles(); renderPanel(); }
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.i != null) { cur = +t.dataset.i; renderTiles(); renderPanel(); return; }
+});
+$("prev").onclick = () => { if (cur > 0) { cur--; renderTiles(); renderPanel(); } };
+$("next").onclick = () => { if (cur < DAYS.length - 1) { cur++; renderTiles(); renderPanel(); } };
+
+/* ---------- countdown ---------- */
+(function () {
+  const now = new Date(), start = new Date(2026, 11, 14), end = new Date(2027, 0, 14, 23, 59);
+  const days = Math.ceil((start - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  $("count").textContent = days > 1 ? `⏳ ${days} days until we fly` : days === 1 ? "⏳ We fly tomorrow!" : now <= end ? "🎉 On the trip!" : "💛 What a trip";
+})();
+
+renderAll();
+</script>
+
+</body></html>
